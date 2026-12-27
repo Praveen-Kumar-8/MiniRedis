@@ -85,3 +85,27 @@ MiniRedis follows a client-server architecture.
 - **TCP Server:** Accepts client connections and processes commands.
 - **Thread Synchronization:** Uses mutexes to protect shared database operations.
 - **Persistence:** Saves database state to a file and restores it when the server starts.
+
+## Usage Example
+
+Start the server, then connect using the client.
+
+```text
+MiniRedis> add user 100 60
+Added
+
+MiniRedis> show user
+100
+
+MiniRedis> ttl user
+54 seconds
+
+MiniRedis> size
+1
+
+MiniRedis> showall
+KEY -> user
+VALUE -> 100
+
+MiniRedis> remove user
+Deletion successful
