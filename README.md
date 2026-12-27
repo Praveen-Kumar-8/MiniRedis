@@ -134,3 +134,15 @@ VALUE -> 100
 
 MiniRedis> remove user
 Deletion successful
+
+```
+
+## Testing
+
+The following behaviors were tested:
+
+- **LRU Eviction:** Verified least recently used key eviction when capacity is exceeded.
+- **TTL Expiration:** Verified automatic removal of keys after their time-to-live expires.
+- **Persistence:** Verified data recovery after shutting down and restarting the server.
+- **Concurrent Clients:** Verified shared database access across multiple TCP clients.
+- **Connection Handling:** Verified individual client disconnection and server shutdown.
