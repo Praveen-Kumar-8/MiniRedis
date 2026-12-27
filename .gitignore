@@ -1,0 +1,19 @@
+
+# Compiled binaries
+*.exe
+*.o
+*.out
+
+# Local database and testing files
+dump.txt
+input.txt
+output.txt
+personal.txt
+
+# IDE settings
+.vscode/
+.vs/
+
+# Temporary files
+*.log
+*.tmp
