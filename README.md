@@ -2,6 +2,31 @@
 
 A lightweight Redis-inspired in-memory key-value store implemented in C++17.
 
+## Architecture
+
+```text
+          Client 1          Client 2
+              \               /
+               \             /
+                TCP (Winsock)
+                     |
+                MiniRedis Server
+                     |
+               Command Parser
+                     |
+             Thread-Safe Access
+                     |
+              MiniRedis Engine
+                /         \
+          Hash Map      LRU List
+                \         /
+                 TTL Logic
+                     |
+              Persistence
+                 (dump.txt)
+
+```
+
 ## Features
 
 - Key-value storage using hash maps
