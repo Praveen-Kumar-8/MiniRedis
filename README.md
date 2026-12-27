@@ -42,3 +42,46 @@ Open another terminal and run `client.exe` to connect.
 - Multithreading
 - Mutexes and atomic variables
 - File I/O
+
+
+## Architecture
+
+MiniRedis follows a client-server architecture.
+
+```text
+             Client 1          Client 2
+                |                 |
+                +--------+--------+
+                         |
+                    TCP / Winsock
+                         |
+                  MiniRedis Server
+                         |
+              +----------+----------+
+              |                     |
+         Client Thread         Client Thread
+              |                     |
+              +----------+----------+
+                         |
+                  Shared Database
+                         |
+             +-----------+-----------+
+             |           |           |
+          Hash Map    LRU List    TTL Expiry
+             |           |           |
+             +-----------+-----------+
+                         |
+                  Persistence Layer
+                         |
+                      dump.txt
+```
+
+### Core Components
+
+- **MiniRedis:** Manages key-value storage and command execution.
+- **Hash Map:** Provides efficient key lookup.
+- **Doubly Linked List:** Maintains LRU ordering for cache eviction.
+- **TTL Management:** Automatically expires keys after their configured lifetime.
+- **TCP Server:** Accepts client connections and processes commands.
+- **Thread Synchronization:** Uses mutexes to protect shared database operations.
+- **Persistence:** Saves database state to a file and restores it when the server starts.
